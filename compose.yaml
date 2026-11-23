@@ -1,0 +1,47 @@
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+  image: rails8_study-dev
+  volumes:
+    - .:/rails8_study
+    - bundle:/usr/local/bundle
+  environment:
+    DB_HOST: db
+    DB_USERNAME: postgres
+    DB_PASSWORD: postgres
+  depends_on:
+    db:
+      condition: service_healthy
+  tty: true
+  stdin_open: true
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Rails サーバー（Puma）
+  web:
+    <<: *app
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    ports:
+      - "3000:3000"
+
+  # Solid Queue ワーカー（Web とは別プロセス＝別コンテナ）
+  jobs:
+    <<: *app
+    command: bin/jobs
+
+volumes:
+  bundle:
+  pgdata:

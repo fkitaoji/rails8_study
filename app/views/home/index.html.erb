@@ -1,0 +1,6 @@
+<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+<h1>ホーム</h1>
+
+<p><%= Current.user.email_address %> でログイン中です。</p>
+<p>メール確認日時: <%= Current.user.confirmed_at %></p>
