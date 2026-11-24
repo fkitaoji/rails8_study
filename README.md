@@ -6,6 +6,7 @@ Rails 8 の学習用アプリ：認証ジェネレーター ＋ Solid Queue に�
 ## 解説資料
 
 - [認証ジェネレーター](doc/authentication.md)
+- [Solid Queue](doc/solid_queue.md)
 
 ## 起動
 
