@@ -3,6 +3,10 @@
 Rails 8 の学習用アプリ：認証ジェネレーター ＋ Solid Queue によるサインアップ確認メール。
 すべて docker compose で動かします（ホストには何もインストールしません）。
 
+## 解説資料
+
+- [認証ジェネレーター](doc/authentication.md)
+
 ## 起動
 
 ```sh
